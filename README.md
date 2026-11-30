@@ -101,6 +101,16 @@ Open `https://grafana.example.com`. Caddy manages public TLS certificates automa
 
 `DOCKER_INFLUXDB_INIT_*` variables only initialize a **new** InfluxDB volume. After first bootstrap, changing secrets, bucket, org or retention in `.env` does **not** modify persisted database settings. Rotate via InfluxDB API/UI and synchronize updated credentials across services. Grafana's environment admin password is similarly a first-run setting; reset existing credentials via Grafana's official UI/CLI. Never use `docker compose down -v` if persistent data matters.
 
+### Reset an existing InfluxDB password
+
+Run the interactive recovery helper from the repository root:
+
+```bash
+bash scripts/reset-influxdb-password.sh
+```
+
+It briefly stops InfluxDB and updates the existing user's password in the persistent Bolt database, then starts the service again. It does not delete or recreate volumes. Use the username that already exists (defaults to `admin`). Afterward, update `INFLUXDB_PASSWORD` in `.env` to match; changing the bootstrap variable alone does not reset an existing user. The helper does not rotate `INFLUXDB_ADMIN_TOKEN`. Run during a maintenance window; local root may briefly see the new password in the recovery command's process arguments.
+
 ## Image version selection
 
 Leave version variables empty or omit them to use floating tags:
