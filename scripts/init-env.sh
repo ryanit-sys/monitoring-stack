@@ -23,7 +23,7 @@ if [[ "$fresh" == 1 ]]; then
     set_secret INFLUXDB_ADMIN_TOKEN 48
 fi
 value=$(sed -n 's/^PROMETHEUS_CONFIG_PASSWORD=//p' "$tmp" | tail -n 1)
-if [[ ${#value} -lt 16 || "$value" == CHANGE_ME* ]]; then
+if [[ ${#value} -lt 8 || "$value" == CHANGE_ME* ]]; then
     set_secret PROMETHEUS_CONFIG_PASSWORD 32
 fi
 chmod 600 "$tmp"
