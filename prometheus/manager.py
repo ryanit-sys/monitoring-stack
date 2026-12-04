@@ -4,8 +4,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 config = pathlib.Path('/config/prometheus.yml')
 backup = pathlib.Path('/config/prometheus.previous.yml')
 password = os.environ['CONFIG_PASSWORD']
-if len(password) < 16 or password.startswith('CHANGE_ME'):
-    raise SystemExit('Set a strong PROMETHEUS_CONFIG_PASSWORD')
+if len(password) < 8 or password.startswith('CHANGE_ME'):
+    raise SystemExit('Set PROMETHEUS_CONFIG_PASSWORD to at least 8 characters')
 csrf = secrets.token_urlsafe(32)
 lock = threading.Lock()
 if not config.exists():
